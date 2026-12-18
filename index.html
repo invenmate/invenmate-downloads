@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="재고메이트 Android 앱을 다운로드하세요.">
+  <title>재고메이트 다운로드</title>
+  <link rel="icon" type="image/png" href="assets/invenmate-icon.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --surface: #ffffff;
+      --ink: #191f28;
+      --muted: #4e5968;
+      --secondary: #6b7684;
+      --accent: #3182f6;
+      --accent-ink: #1b64da;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 32px 24px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    main {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .app-icon {
+      display: block;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 24px;
+      border-radius: 26px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 750;
+      line-height: 1.3;
+      letter-spacing: -0.055em;
+    }
+
+    .description {
+      margin: 8px 0 32px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.025em;
+    }
+
+    .download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--surface);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+      transition: background-color 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover: hover) {
+      .download:hover {
+        background: var(--accent-ink);
+      }
+    }
+
+    .download:active {
+      background: var(--accent-ink);
+    }
+
+    .download:focus-visible {
+      outline: 3px solid var(--accent-ink);
+      outline-offset: 4px;
+    }
+
+    .requirement {
+      margin: 14px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .download {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="app-name">
+    <img class="app-icon" src="assets/invenmate-icon.png" alt="" width="112" height="112">
+    <h1 id="app-name">재고메이트</h1>
+    <p class="description">현장 재고 조사 앱</p>
+    <a class="download" href="https://github.com/invenmate/invenmate-downloads/releases/latest/download/InvenMate.apk" aria-describedby="requirement">다운로드하기</a>
+    <p class="requirement" id="requirement">Android 8.0 이상 · 최신 APK</p>
+  </main>
+</body>
+</html>
