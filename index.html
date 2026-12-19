@@ -134,12 +134,20 @@
         const release = await response.json();
         if (!/^v\d+(?:\.\d+){1,2}$/.test(release.tag_name)) return;
 
-        const apk = release.assets.find(asset => asset.name === 'InvenMate.apk');
-        const apkUrl = `https://github.com/invenmate/invenmate-downloads/releases/download/${release.tag_name}/InvenMate.apk`;
-        if (!apk || apk.browser_download_url !== apkUrl) return;
+        const versionedName = `InvenMate-${release.tag_name}.apk`;
+        const apk = release.assets.find(asset => asset.name === versionedName)
+          || release.assets.find(asset => asset.name === 'InvenMate.apk');
+        if (!apk) return;
+
+        const apkUrl = `https://github.com/invenmate/invenmate-downloads/releases/download/${release.tag_name}/${apk.name}`;
+        if (apk.browser_download_url !== apkUrl) return;
+
+        const size = Number.isSafeInteger(apk.size) && apk.size > 0
+          ? ` · ${(apk.size / 1_000_000).toFixed(1)} MB`
+          : '';
 
         download.href = apkUrl;
-        requirement.textContent = `${release.tag_name} · Android 8.0 이상`;
+        requirement.textContent = `${release.tag_name}${size} · Android 8.0 이상`;
       } catch {
         // Keep the latest APK link available when release information cannot be loaded.
       }
