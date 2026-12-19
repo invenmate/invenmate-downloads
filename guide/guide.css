@@ -337,3 +337,61 @@ details p { color: var(--muted); padding: 0 18px 16px 4px; margin: 0; font-size:
   .screen-card:only-child .zoom-hint { grid-column: 1; grid-row: 5; }
   .screen-card:only-child .callouts { grid-column: 2; grid-row: 3; }
 }
+
+/* Store example and reference for device-specific survey settings. */
+.example-context {
+  margin: 18px 0 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.example-context > strong { color: var(--secondary); font-size: 13px; }
+.example-context > span { color: var(--ink); font-size: 19px; font-weight: 750; letter-spacing: -.035em; }
+.example-context > p { font-size: 14px; color: var(--muted); margin: 0; }
+.settings-subheading { margin: 34px 0 14px; font-size: 23px; }
+.setting-reference {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.setting-row {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.setting-head { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 9px; }
+.setting-head h4 { margin: 0; font-size: 16px; line-height: 1.45; }
+.default-pill { display: inline-flex; border-radius: 6px; padding: 3px 7px; background: var(--canvas); color: var(--muted); font-size: 11px; font-weight: 700; }
+.setting-row p { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.setting-row .setting-example { margin: 0; padding: 10px 12px; background: #f4f8ff; border-radius: 8px; }
+.setting-example b { color: #174c9d; }
+.field-tips { margin: 26px 0; padding: 20px; border: 1px solid #d8e6fc; border-radius: 14px; background: #f7faff; }
+.field-tips h3 { font-size: 20px; margin-bottom: 16px; }
+.field-tips > div { padding: 12px 0; border-top: 1px solid #dce7f5; }
+.field-tips > div:first-of-type { border-top: 0; padding-top: 0; }
+.field-tips > div:last-child { padding-bottom: 0; }
+.field-tips b { color: var(--ink); }
+.field-tips p { color: var(--muted); font-size: 14px; margin: 5px 0 0; }
+.detail-list { margin: 20px 0 30px; }
+.detail-list > div { grid-template-columns: minmax(160px, 220px) minmax(0,1fr); }
+.csv-example table { font-size: 14px; }
+.csv-example th, .csv-example td { padding: 9px; }
+.csv-example td { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .setting-reference { grid-template-columns: 1fr; }
+  .settings-subheading { font-size: 21px; }
+  .detail-list > div { grid-template-columns: 1fr; gap: 4px; }
+  .example-context { padding: 16px; }
+  .example-context > span { font-size: 17px; }
+  .csv-example table { font-size: 12px; }
+  .csv-example th, .csv-example td { padding: 6px; }
+}
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.settings-shortcut { color: var(--blue); font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 0; }
+.settings-shortcut:hover { text-decoration: underline; }
