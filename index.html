@@ -105,6 +105,30 @@
       color: var(--secondary);
     }
 
+    .guide-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 22px;
+      padding: 8px 12px;
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      text-decoration: none;
+    }
+
+    .guide-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .guide-link:focus-visible {
+      outline: 3px solid var(--accent-ink);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .download {
         transition: none;
@@ -119,6 +143,7 @@
     <p class="description">현장 재고 조사 앱</p>
     <a class="download" href="https://github.com/invenmate/invenmate-downloads/releases/latest/download/InvenMate.apk" aria-describedby="requirement">다운로드하기</a>
     <p class="requirement" id="requirement" aria-live="polite">Android 8.0 이상 · 최신 APK</p>
+    <a class="guide-link" href="/guide/">사용 가이드 보기 →</a>
   </main>
   <script>
     async function showLatestRelease() {
